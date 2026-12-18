@@ -55,11 +55,7 @@ Pinora may request:
 
 Location access should be granted only when you want location features to work.
 
-## Project
 
-- **Repository:** [irtizah07/pinora](https://github.com/irtizah07/pinora)
-- **Platform:** Android
-- **Package:** `com.aistudio.pinora.kqzvmn`
 
 ---
 
