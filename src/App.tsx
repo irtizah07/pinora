@@ -11,12 +11,11 @@ import {
   MapPin,
   Navigation2,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { BlurFade } from "./components/ui/blur-fade";
 import { MagicCard } from "./components/ui/magic-card";
 import { ShimmerButton } from "./components/ui/shimmer-button";
-import { BentoCard, BentoGrid } from "./components/ui/bento-grid";
+import { BentoGrid } from "./components/ui/bento-grid";
 
 const features = [
   {
