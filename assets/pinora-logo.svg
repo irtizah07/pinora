@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Pinora logo</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD21A"/>
+      <stop offset="1" stop-color="#FF8A00"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="92" fill="#05070B"/>
+  <path d="M128 356V194a128 128 0 1 1 128 128c-30 0-56 10-78 30l-50 46Z" fill="none" stroke="url(#gold)" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="194" r="78" fill="none" stroke="#05070B" stroke-width="12"/>
+  <g fill="none" stroke="#05070B" stroke-width="12" stroke-linejoin="round">
+    <path d="m216 127 39 67 43-70M177 165l78 29-79 29M179 236l76-42-20 85M237 279l18-85 48 67M303 261l-48-67 78 3"/>
+  </g>
+  <ellipse cx="258" cy="405" rx="70" ry="12" fill="none" stroke="#343946" stroke-width="12"/>
+</svg>
