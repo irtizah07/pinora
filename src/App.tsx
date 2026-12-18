@@ -88,6 +88,21 @@ function PhonePreview() {
           </div>
         </div>
       </div>
+      <div className="motion-reel" aria-label="Animated Pinora location scan preview">
+        <div className="reel-topline"><span>PINORA / FIELD SCAN</span><span className="reel-live"><i /> LIVE</span></div>
+        <div className="reel-visual">
+          <div className="reel-grid" />
+          <div className="reel-contour contour-one" />
+          <div className="reel-contour contour-two" />
+          <div className="reel-route"><span /></div>
+          <div className="reel-target"><Crosshair size={23} strokeWidth={1.35} /></div>
+          <div className="reel-scanline" />
+          <span className="reel-coordinate coordinate-a">34.0837° N</span>
+          <span className="reel-coordinate coordinate-b">74.7973° E</span>
+          <span className="reel-corner corner-a" /><span className="reel-corner corner-b" />
+        </div>
+        <div className="reel-footer"><span><b>DAL LAKE</b><small>SRINAGAR, KASHMIR</small></span><span className="reel-status"><i /> GPS LOCKED</span></div>
+      </div>
       <div className="float-chip chip-top"><span className="chip-icon"><Crosshair size={14} /></span><span><b>GPS locked</b><small>Location detected</small></span><i /></div>
       <div className="float-chip chip-bottom"><span className="chip-icon yellow"><Check size={15} /></span><span><b>Details attached</b><small>Ready to capture</small></span></div>
       <div className="stage-caption">A little more context. A lot more meaning.</div>
