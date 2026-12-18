@@ -36,15 +36,6 @@ Pinora is an Android geotagging camera designed to help you remember not only wh
 - Camera and location permissions
 - Internet access for map-related features
 
-## Setup
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/irtizah07/pinora.git
-   ```
-2. Open the project in Android Studio.
-3. Add your Google Maps API key through the project's local secrets configuration. **Do not commit API keys or other secrets.**
-4. Sync Gradle and run the `app` configuration on an Android device or emulator.
 
 ## Permissions
 
