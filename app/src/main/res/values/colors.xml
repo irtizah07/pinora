@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pinora_primary">#FFFACC15</color>
+    <color name="pinora_amber">#FFF59E0B</color>
+    <color name="pinora_bg">#FF0B0F17</color>
+    <color name="pinora_surface">#FF151B26</color>
+    <color name="pinora_border">#FF262F3F</color>
+    <color name="pinora_text_primary">#FFF8FAFC</color>
+    <color name="pinora_text_secondary">#FF94A3B8</color>
+</resources>

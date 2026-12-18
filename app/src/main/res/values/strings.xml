@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">PINORA</string>
+    <string name="tagline">Capture. Locate. Remember.</string>
+    <string name="tutorial_end_tagline">Every photo has a place.</string>
+    <string name="get_started">GET STARTED</string>
+    <string name="action_save">SAVE</string>
+    <string name="action_share">SHARE</string>
+    <string name="nav_camera">Camera</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_places">Places</string>
+    <string name="nav_settings">Settings</string>
+</resources>
