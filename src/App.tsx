@@ -1,262 +1,36 @@
-import { useEffect, useState } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Aperture,
-  Camera,
-  Check,
-  Clock3,
-  Compass,
-  Crosshair,
-  Github,
-  Download,
-  MapPin,
-  Navigation2,
-  ShieldCheck,
-} from "lucide-react";
-import { BlurFade } from "./components/ui/blur-fade";
-import { MagicCard } from "./components/ui/magic-card";
-import { ShimmerButton } from "./components/ui/shimmer-button";
-import { BentoGrid } from "./components/ui/bento-grid";
+import { ArrowDown, ArrowUpRight, Camera, Check, Clock3, Compass, Crosshair, Download, Github, MapPin, Navigation2, ShieldCheck } from "lucide-react";
 
 const features = [
-  {
-    icon: MapPin,
-    number: "01",
-    title: "Know exactly where",
-    copy: "Keep latitude, longitude and a readable area name close to every captured moment.",
-    className: "feature-large",
-    visual: "coordinates",
-  },
-  {
-    icon: Clock3,
-    number: "02",
-    title: "Time, remembered",
-    copy: "Keep the date and time alongside the image, so the context never gets lost.",
-    className: "",
-    visual: "time",
-  },
-  {
-    icon: Camera,
-    number: "03",
-    title: "Made for the camera",
-    copy: "A camera-first experience designed around capturing photos, not managing spreadsheets.",
-    className: "",
-    visual: "camera",
-  },
-  {
-    icon: Compass,
-    number: "04",
-    title: "A place you can revisit",
-    copy: "Location context makes it easier to remember the places behind your photographs.",
-    className: "feature-wide",
-    visual: "map",
-  },
+  { icon: MapPin, title: "Know exactly where", copy: "Keep latitude, longitude and a readable area name with every captured moment.", art: "pin" },
+  { icon: Clock3, title: "Time, remembered", copy: "Keep the date and time alongside the image, so the context never gets lost.", art: "time" },
+  { icon: Camera, title: "Made for the camera", copy: "A camera-first experience designed around capturing photos, not managing spreadsheets.", art: "camera" },
+  { icon: Compass, title: "A place to revisit", copy: "Location context makes it easier to remember the places behind your photographs.", art: "map" },
 ];
 
-function PhonePreview() {
-  return (
-    <div className="phone-stage" aria-label="Illustration of the Pinora camera interface">
-      <div className="phone-glow" />
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
-      <div className="phone">
-        <div className="phone-island" />
-        <div className="phone-topline"><span>9:41</span><span>● ● ●</span></div>
-        <div className="camera-scene">
-          <div className="scene-sun" />
-          <div className="scene-mountain mountain-back" />
-          <div className="scene-mountain mountain-front" />
-          <div className="scene-lake" />
-          <div className="scene-shore" />
-          <div className="scene-label"><span className="label-dot" /> LIVE LOCATION</div>
-          <div className="scene-crosshair"><Crosshair size={23} strokeWidth={1.4} /></div>
-        </div>
-        <div className="phone-controls">
-          <div className="control-row"><span>PHOTO</span><span className="active-mode">LOCATION</span><span>VIDEO</span></div>
-          <div className="capture-row">
-            <div className="gallery-thumb"><span /></div>
-            <div className="shutter"><span /></div>
-            <div className="flip-camera"><Aperture size={20} /></div>
-          </div>
-          <div className="location-panel">
-            <div className="location-heading"><MapPin size={13} /> LOCATION DETAILS <span>● LIVE</span></div>
-            <strong>Dal Lake, Srinagar</strong>
-            <div className="location-meta"><span>34.0837° N</span><span>74.7973° E</span></div>
-            <div className="location-divider" />
-            <div className="location-footer"><span><Clock3 size={11} /> 19 Dec 2026</span><span>09:41 AM</span></div>
-          </div>
-        </div>
-      </div>
-      <div className="float-chip chip-top"><span className="chip-icon"><Crosshair size={14} /></span><span><b>GPS locked</b><small>Location detected</small></span><i /></div>
-      <div className="float-chip chip-bottom"><span className="chip-icon yellow"><Check size={15} /></span><span><b>Details attached</b><small>Ready to capture</small></span></div>
-      <div className="stage-caption">A little more context. A lot more meaning.</div>
+function ScanVisual() {
+  return <div className="visual-wrap" aria-label="Animated location scan illustration">
+    <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" />
+    <div className="scan-card">
+      <div className="scan-top"><span><i /> PINORA / LIVE SCAN</span><span>GPS ACTIVE</span></div>
+      <div className="scan-map"><div className="map-grid" /><div className="map-contour contour-a" /><div className="map-contour contour-b" /><div className="map-route" /><div className="scan-target"><Crosshair size={28}/></div><div className="scan-sweep" /><span className="scan-coord coord-one">34.0837° N</span><span className="scan-coord coord-two">74.7973° E</span></div>
+      <div className="scan-info"><div><small>LOCATION DETECTED</small><strong>Dal Lake, Srinagar</strong><span>34.0837° N · 74.7973° E</span></div><div className="scan-check"><Check size={17}/></div></div>
+      <div className="scan-bottom"><span><Clock3 size={12}/> 19 DEC 2026 · 09:41 AM</span><span className="live-dot">LIVE</span></div>
     </div>
-  );
+    <div className="glass-chip chip-one"><span className="chip-symbol"><Navigation2 size={15}/></span><span><b>GPS locked</b><small>Location detected</small></span><i /></div>
+    <div className="glass-chip chip-two"><span className="chip-symbol"><Check size={15}/></span><span><b>Details attached</b><small>Ready to capture</small></span></div>
+    <p className="visual-caption">A little more context. A lot more meaning.</p>
+  </div>;
 }
 
-function App() {
-  const [apkUrl, setApkUrl] = useState("https://github.com/irtizah07/pinora/releases/download/v1.0.0/PINORA.apk");
-  const [apkVersion, setApkVersion] = useState("v1.0.0");
-
-  useEffect(() => {
-    let active = true;
-    fetch("https://api.github.com/repos/irtizah07/pinora/releases?per_page=10")
-      .then((response) => {
-        if (!response.ok) throw new Error("Release lookup failed");
-        return response.json();
-      })
-      .then((releases: Array<{ tag_name: string; published_at: string; draft: boolean; assets: Array<{ name: string; browser_download_url: string }> }>) => {
-        const latest = releases
-          .filter((release) => !release.draft && release.assets?.some((asset) => asset.name.toLowerCase().endsWith(".apk")))
-          .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())[0];
-        const apk = latest?.assets.find((asset) => asset.name.toLowerCase().endsWith(".apk"));
-        if (active && apk) {
-          setApkUrl(apk.browser_download_url);
-          setApkVersion(latest.tag_name);
-        }
-      })
-      .catch(() => undefined);
-    return () => { active = false; };
-  }, []);
-
-  return (
-    <main>
-      <nav className="navbar shell">
-        <a className="brand" href="#top" aria-label="Pinora home">
-          <img src="/pinora/assets/pinora-logo.svg" alt="" />
-          <span>pinora<span className="brand-period">.</span></span>
-        </a>
-        <div className="nav-links">
-          <a href="#features">Features</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#about">About</a>
-        </div>
-        <a className="nav-cta" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer">
-          Explore project <ArrowUpRight size={15} />
-        </a>
-      </nav>
-
-      <section className="hero shell" id="top">
-        <div className="hero-copy">
-          <BlurFade delay={0.05}>
-            <div className="eyebrow"><span className="eyebrow-pulse" /> YOUR CAMERA, WITH CONTEXT</div>
-          </BlurFade>
-          <BlurFade delay={0.12}>
-            <h1>Every photo<br />has a <span className="yellow-text">place.</span></h1>
-          </BlurFade>
-          <BlurFade delay={0.2}>
-            <p className="hero-description">Capture the moment. Keep the place. Pinora brings your photos and their location details together — so the story behind every shot stays with you.</p>
-          </BlurFade>
-          <BlurFade delay={0.28}>
-            <div className="hero-actions">
-              <ShimmerButton className="primary-link" href={apkUrl} target="_blank" rel="noreferrer"><Download size={16} /> Download APK <ArrowUpRight size={16} /></ShimmerButton>
-              <a className="text-link" href="#features">Discover features <ArrowDown size={15} /></a>
-            </div>
-          </BlurFade>
-          <BlurFade delay={0.36}>
-            <div className="hero-proof">
-              <div className="proof-icon"><MapPin size={17} /></div>
-              <div><strong>More than a photograph</strong><span>Location · Coordinates · Date · Time</span></div>
-            </div>
-          </BlurFade>
-        </div>
-        <BlurFade delay={0.18} direction="left" className="hero-visual">
-          <PhonePreview />
-        </BlurFade>
-        <div className="hero-bottom-note"><span>01 / 03</span><span className="note-line" /><span>CAPTURE WITH CONTEXT</span></div>
-      </section>
-
-      <section className="intro-strip">
-        <div className="shell intro-inner">
-          <span>NOT JUST WHERE YOU WENT.</span>
-          <p>Remember <em>where the moment happened.</em></p>
-          <span className="intro-mark">P / 01</span>
-        </div>
-      </section>
-
-      <section className="section shell" id="features">
-        <BlurFade>
-          <div className="section-heading">
-            <div><span className="section-kicker">THE PINORA DIFFERENCE</span><h2>Small details.<br /><span className="muted-heading">Bigger memories.</span></h2></div>
-            <p>A photo captures what you saw. Pinora helps preserve the context around it — without getting in the way of the moment.</p>
-          </div>
-        </BlurFade>
-        <BentoGrid className="features-grid">
-          {features.map((feature, index) => {
-            const Icon = feature.icon;
-            return (
-              <BlurFade key={feature.number} delay={index * 0.07} className={feature.className}>
-                <MagicCard className="feature-card" gradientColor="rgba(250, 204, 21, .12)">
-                  <div className="feature-top"><span>{feature.number} / 04</span><Icon size={20} strokeWidth={1.6} /></div>
-                  <div className={`feature-art art-${feature.visual}`}>
-                    {feature.visual === "coordinates" && <><div className="coord-ring ring-a" /><div className="coord-ring ring-b" /><div className="coord-cross"><Crosshair size={36} /></div><span className="coord-tag">34.0837° N / 74.7973° E</span></>}
-                    {feature.visual === "time" && <div className="time-art"><span>FRI</span><strong>19</strong><small>DECEMBER 2026</small><div className="time-clock"><Clock3 size={15} /> 09:41 AM</div></div>}
-                    {feature.visual === "camera" && <div className="camera-art"><div className="camera-lens"><span /></div><div className="camera-flash" /></div>}
-                    {feature.visual === "map" && <><div className="map-lines" /><div className="map-route" /><div className="map-pin"><MapPin size={25} fill="currentColor" /></div><span className="map-place">DAL LAKE · SRINAGAR</span></>}
-                  </div>
-                  <div className="feature-copy"><h3>{feature.title}</h3><p>{feature.copy}</p></div>
-                  <div className="feature-arrow"><ArrowUpRight size={16} /></div>
-                </MagicCard>
-              </BlurFade>
-            );
-          })}
-        </BentoGrid>
-      </section>
-
-      <section className="workflow-section" id="how-it-works">
-        <div className="shell workflow-inner">
-          <BlurFade>
-            <div className="workflow-heading">
-              <span className="section-kicker">A SIMPLE FLOW</span>
-              <h2>Focus on the moment.<br /><span className="muted-heading">Pinora keeps the details.</span></h2>
-              <p>No complicated process. Just a camera experience with the information that makes a photo easier to remember.</p>
-            </div>
-          </BlurFade>
-          <div className="steps">
-            <BlurFade delay={0.08}><div className="step"><span className="step-index">01</span><div className="step-icon"><Camera size={21} /></div><h3>Open your camera</h3><p>Start with the moment you want to capture.</p></div></BlurFade>
-            <div className="step-connector"><span /></div>
-            <BlurFade delay={0.18}><div className="step"><span className="step-index">02</span><div className="step-icon"><Navigation2 size={21} /></div><h3>Capture the context</h3><p>Pinora brings location and time details into the picture.</p></div></BlurFade>
-            <div className="step-connector"><span /></div>
-            <BlurFade delay={0.28}><div className="step"><span className="step-index">03</span><div className="step-icon"><Aperture size={21} /></div><h3>Keep the memory</h3><p>Look back and remember both the photo and its place.</p></div></BlurFade>
-          </div>
-        </div>
-      </section>
-
-      <section className="trust-section shell" id="about">
-        <BlurFade>
-          <div className="trust-card">
-            <div className="trust-copy"><span className="section-kicker">BUILT AROUND YOUR MOMENTS</span><h2>Useful context.<br /><span className="muted-heading">Nothing unnecessary.</span></h2><p>Pinora is designed as a focused Android camera experience. Camera and location permissions support the features you choose to use.</p><a className="text-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer">See the project on GitHub <ArrowUpRight size={15} /></a></div>
-            <div className="trust-points">
-              <div><ShieldCheck size={19} /><span><b>Permission-aware</b><small>Camera and location access are used for their intended features.</small></span><Check size={15} className="trust-check" /></div>
-              <div><Crosshair size={19} /><span><b>Precise coordinates</b><small>Latitude and longitude alongside a readable place name.</small></span><Check size={15} className="trust-check" /></div>
-              <div><Clock3 size={19} /><span><b>Time details</b><small>Date and time stay part of the photo's context.</small></span><Check size={15} className="trust-check" /></div>
-            </div>
-          </div>
-        </BlurFade>
-      </section>
-
-      <section className="closing-section shell" id="download">
-        <div className="closing-glow" />
-        <BlurFade>
-          <div className="closing-content">
-            <div className="closing-symbol"><img src="/pinora/assets/pinora-logo.svg" alt="Pinora" /></div>
-            <span className="section-kicker">THE PLACE IS PART OF THE STORY</span>
-            <h2>Make every memory<br />a <span className="yellow-text">place to return to.</span></h2>
-            <p>Get the latest Android build, or explore the project on GitHub.</p>
-            <ShimmerButton className="primary-link" href={apkUrl} target="_blank" rel="noreferrer"><Download size={17} /> Download {apkVersion} <ArrowUpRight size={16} /></ShimmerButton>
-            <a className="text-link closing-repo-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer"><Github size={15} /> View source on GitHub</a>
-          </div>
-        </BlurFade>
-      </section>
-
-      <footer className="footer shell">
-        <a className="brand" href="#top"><img src="/pinora/assets/pinora-logo.svg" alt="" /><span>pinora<span className="brand-period">.</span></span></a>
-        <span className="footer-note">CAPTURE THE MOMENT. KEEP THE PLACE.</span>
-        <div className="footer-right"><span>© 2026 Pinora</span><a href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer" aria-label="Pinora on GitHub"><Github size={17} /></a></div>
-      </footer>
-    </main>
-  );
+export default function App() {
+  return <main>
+    <nav className="navbar shell"><a className="brand" href="#top"><img src="/pinora/assets/pinora-logo.svg" alt=""/> <span>pinora<span>.</span></span></a><div className="nav-links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#about">About</a></div><a className="nav-button" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer">Explore project <ArrowUpRight size={15}/></a></nav>
+    <section className="hero shell" id="top"><div className="hero-copy"><div className="eyebrow"><i/> YOUR CAMERA, WITH CONTEXT</div><h1>Every photo<br/>has a <em>place.</em></h1><p className="hero-text">Capture the moment. Keep the place. Pinora brings your photos and their location details together — so the story behind every shot stays with you.</p><div className="hero-actions"><a className="primary-button" href="https://github.com/irtizah07/pinora/releases/latest"><Download size={17}/> Download APK <ArrowUpRight size={16}/></a><a className="text-button" href="#features">Discover features <ArrowDown size={15}/></a></div><div className="hero-proof"><span><MapPin size={18}/></span><div><b>More than a photograph</b><small>Location · Coordinates · Date · Time</small></div></div></div><ScanVisual/><div className="hero-index">01 <i/> CAPTURE WITH CONTEXT</div></section>
+    <section className="intro-strip"><div className="shell intro-inner"><span>NOT JUST WHERE YOU WENT.</span><p>Remember <em>where the moment happened.</em></p><span>P / 01</span></div></section>
+    <section className="section shell" id="features"><div className="section-heading"><div><span className="kicker">THE PINORA DIFFERENCE</span><h2>Small details.<br/><span>Bigger memories.</span></h2></div><p>A photo captures what you saw. Pinora helps preserve the context around it — without getting in the way of the moment.</p></div><div className="feature-grid">{features.map(({icon:Icon,title,copy,art},i)=><article className="feature-card" key={title}><div className="feature-meta"><span>0{i+1} / 04</span><Icon size={20}/></div><div className={`feature-art art-${art}`}>{art==="pin"&&<><div className="art-rings"/><Crosshair size={38}/><small>34.0837° N / 74.7973° E</small></>}{art==="time"&&<div className="date-art"><small>FRIDAY</small><b>19</b><span>DECEMBER 2026</span></div>}{art==="camera"&&<div className="camera-art"><div/></div>}{art==="map"&&<><div className="map-lines"/><MapPin size={30} className="map-icon"/><small>DAL LAKE · SRINAGAR</small></>}</div><h3>{title}</h3><p>{copy}</p><ArrowUpRight className="feature-arrow" size={17}/></article>)}</div></section>
+    <section className="workflow" id="how"><div className="shell"><div className="center-heading"><span className="kicker">A SIMPLE FLOW</span><h2>Focus on the moment.<br/><span>Pinora keeps the details.</span></h2><p>No complicated process. Just a camera experience with the information that makes a photo easier to remember.</p></div><div className="steps"><article><span>01</span><i><Camera/></i><h3>Open your camera</h3><p>Start with the moment you want to capture.</p></article><div className="step-line"/><article><span>02</span><i><Navigation2/></i><h3>Capture the context</h3><p>Pinora brings location and time details into the picture.</p></article><div className="step-line"/><article><span>03</span><i><Check/></i><h3>Keep the memory</h3><p>Look back and remember both the photo and its place.</p></article></div></div></section>
+    <section className="section shell" id="about"><div className="about-card"><div><span className="kicker">BUILT AROUND YOUR MOMENTS</span><h2>Useful context.<br/><span>Nothing unnecessary.</span></h2><p>Pinora is designed as a focused Android camera experience. Camera and location permissions support the features you choose to use.</p><a className="text-button" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer">See the project on GitHub <ArrowUpRight size={15}/></a></div><div className="trust-list"><div><ShieldCheck/><span><b>Permission-aware</b><small>Camera and location access for their intended features.</small></span><Check/></div><div><Crosshair/><span><b>Precise coordinates</b><small>Latitude and longitude alongside a readable place name.</small></span><Check/></div><div><Clock3/><span><b>Time details</b><small>Date and time stay part of the photo's context.</small></span><Check/></div></div></div></section>
+    <section className="closing shell"><div className="closing-glow"/><img src="/pinora/assets/pinora-logo.svg" alt="Pinora logo"/><span className="kicker">THE PLACE IS PART OF THE STORY</span><h2>Make every memory<br/>a <em>place to return to.</em></h2><p>Get the latest Android build, or explore the project on GitHub.</p><a className="primary-button" href="https://github.com/irtizah07/pinora/releases/latest"><Download size={17}/> Download latest APK <ArrowUpRight size={16}/></a><a className="source-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer"><Github size={15}/> View source on GitHub</a></section>
+    <footer className="footer shell"><a className="brand" href="#top"><img src="/pinora/assets/pinora-logo.svg" alt=""/> <span>pinora<span>.</span></span></a><small>CAPTURE THE MOMENT. KEEP THE PLACE.</small><span>© 2026 Pinora</span></footer>
+  </main>;
 }
-
-export default App;
