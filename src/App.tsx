@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -8,6 +9,7 @@ import {
   Compass,
   Crosshair,
   Github,
+  Download,
   MapPin,
   Navigation2,
   ShieldCheck,
@@ -94,6 +96,30 @@ function PhonePreview() {
 }
 
 function App() {
+  const [apkUrl, setApkUrl] = useState("https://github.com/irtizah07/pinora/releases/download/v1.0.0/PINORA.apk");
+  const [apkVersion, setApkVersion] = useState("v1.0.0");
+
+  useEffect(() => {
+    let active = true;
+    fetch("https://api.github.com/repos/irtizah07/pinora/releases?per_page=10")
+      .then((response) => {
+        if (!response.ok) throw new Error("Release lookup failed");
+        return response.json();
+      })
+      .then((releases: Array<{ tag_name: string; published_at: string; draft: boolean; assets: Array<{ name: string; browser_download_url: string }> }>) => {
+        const latest = releases
+          .filter((release) => !release.draft && release.assets?.some((asset) => asset.name.toLowerCase().endsWith(".apk")))
+          .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())[0];
+        const apk = latest?.assets.find((asset) => asset.name.toLowerCase().endsWith(".apk"));
+        if (active && apk) {
+          setApkUrl(apk.browser_download_url);
+          setApkVersion(latest.tag_name);
+        }
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
   return (
     <main>
       <nav className="navbar shell">
@@ -124,7 +150,7 @@ function App() {
           </BlurFade>
           <BlurFade delay={0.28}>
             <div className="hero-actions">
-              <ShimmerButton className="primary-link" href="https://github.com/irtizah07/pinora/releases" target="_blank" rel="noreferrer">Explore Pinora <ArrowUpRight size={16} /></ShimmerButton>
+              <ShimmerButton className="primary-link" href={apkUrl} target="_blank" rel="noreferrer"><Download size={16} /> Download APK <ArrowUpRight size={16} /></ShimmerButton>
               <a className="text-link" href="#features">Discover features <ArrowDown size={15} /></a>
             </div>
           </BlurFade>
@@ -217,8 +243,9 @@ function App() {
             <div className="closing-symbol"><img src="/pinora/assets/pinora-logo.svg" alt="Pinora" /></div>
             <span className="section-kicker">THE PLACE IS PART OF THE STORY</span>
             <h2>Make every memory<br />a <span className="yellow-text">place to return to.</span></h2>
-            <p>Discover Pinora and follow its development on GitHub.</p>
-            <ShimmerButton className="primary-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer"><Github size={17} /> Explore the repository <ArrowUpRight size={16} /></ShimmerButton>
+            <p>Get the latest Android build, or explore the project on GitHub.</p>
+            <ShimmerButton className="primary-link" href={apkUrl} target="_blank" rel="noreferrer"><Download size={17} /> Download {apkVersion} <ArrowUpRight size={16} /></ShimmerButton>
+            <a className="text-link closing-repo-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer"><Github size={15} /> View source on GitHub</a>
           </div>
         </BlurFade>
       </section>
