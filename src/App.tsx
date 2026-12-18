@@ -125,9 +125,7 @@ function App() {
           </BlurFade>
           <BlurFade delay={0.28}>
             <div className="hero-actions">
-              <a className="primary-link" href="https://github.com/irtizah07/pinora/releases" target="_blank" rel="noreferrer">
-                <ShimmerButton><span>Explore Pinora <ArrowUpRight size={16} /></span></ShimmerButton>
-              </a>
+              <ShimmerButton className="primary-link" href="https://github.com/irtizah07/pinora/releases" target="_blank" rel="noreferrer">Explore Pinora <ArrowUpRight size={16} /></ShimmerButton>
               <a className="text-link" href="#features">Discover features <ArrowDown size={15} /></a>
             </div>
           </BlurFade>
@@ -221,7 +219,7 @@ function App() {
             <span className="section-kicker">THE PLACE IS PART OF THE STORY</span>
             <h2>Make every memory<br />a <span className="yellow-text">place to return to.</span></h2>
             <p>Discover Pinora and follow its development on GitHub.</p>
-            <a className="primary-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer"><ShimmerButton><span><Github size={17} /> Explore the repository <ArrowUpRight size={16} /></span></ShimmerButton></a>
+            <ShimmerButton className="primary-link" href="https://github.com/irtizah07/pinora" target="_blank" rel="noreferrer"><Github size={17} /> Explore the repository <ArrowUpRight size={16} /></ShimmerButton>
           </div>
         </BlurFade>
       </section>
