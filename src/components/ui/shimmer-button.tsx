@@ -1,13 +1,13 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 
-interface ShimmerButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ShimmerButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode;
 }
 
 export function ShimmerButton({ children, className = "", ...props }: ShimmerButtonProps) {
   return (
-    <button className={`shimmer-button ${className}`} {...props}>
+    <a className={`shimmer-button ${className}`} {...props}>
       <span>{children}</span>
-    </button>
+    </a>
   );
 }
