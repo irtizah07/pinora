@@ -44,7 +44,7 @@ Pinora may request:
 - **Location** — to associate photos with location information.
 - **Internet** — for map-related services.
 
-Location access should be granted only when you want location features to work.
+important: Location access should be granted only when you want location features to work.
 
 
 
